@@ -1,4 +1,4 @@
-# Vietnamese Phone-Call Chatbot 🎙️
+# Vietnamese Phone-Call Conversation Agent 🎙️
 
 A production-ready phone-call style AI assistant that speaks Vietnamese.
 Built with **Rasa 3.6**, **OpenAI GPT-4.1-mini**, **Whisper STT**, **OpenAI TTS**, and a **FastAPI** gateway with a dark glassmorphism voice UI.
