@@ -1,0 +1,42 @@
+# ─────────────────────────────────────────────────────────
+# Rasa Stories — example conversation paths
+#
+# Stories teach Rasa which actions to take in sequence.
+# Since almost all content goes through LLM, stories are
+# intentionally minimal.
+# ─────────────────────────────────────────────────────────
+
+version: "3.1"
+
+stories:
+  # ── Story: greeting then ask question ──────────────────
+  - story: greet and ask question
+    steps:
+      - intent: greet
+      - action: action_greet
+      - intent: ask_question
+      - action: action_llm_response
+
+  # ── Story: provide info ────────────────────────────────
+  - story: provide info then converse
+    steps:
+      - intent: provide_info
+      - action: action_llm_response
+      - intent: ask_question
+      - action: action_llm_response
+
+  # ── Story: full conversation flow ──────────────────────
+  - story: natural conversation
+    steps:
+      - intent: greet
+      - action: action_greet
+      - intent: nlu_fallback
+      - action: action_llm_response
+      - intent: nlu_fallback
+      - action: action_llm_response
+
+  # ── Story: goodbye ─────────────────────────────────────
+  - story: goodbye
+    steps:
+      - intent: goodbye
+      - action: utter_goodbye

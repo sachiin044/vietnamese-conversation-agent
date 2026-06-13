@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Trợ lý điện thoại AI nói tiếng Việt — phone-call style chatbot powered by OpenAI" />
+  <title>Trợ Lý Điện Thoại AI — V-Phone</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+
+<body>
+  <!-- ── Background particles ─────────────────────────── -->
+  <div class="bg-particles" aria-hidden="true">
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+  </div>
+
+  <!-- ── Main dashboard container ────────────────────────── -->
+  <div class="dashboard" role="main" aria-label="Giao diện trợ lý điện thoại AI">
+    
+    <!-- LEFT SIDEBAR: Call control, live memory, and system metrics -->
+    <aside class="sidebar">
+      <!-- Brand/Logo -->
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h2>V-PHONE AI</h2>
+          <span>Trợ Lý Cuộc Gọi Tiếng Việt</span>
+        </div>
+      </div>
+
+      <!-- Connection Status Card -->
+      <div class="status-card">
+        <div class="status-indicator">
+          <span class="status-pulse" id="statusPulse"></span>
+          <span class="status-text" id="callStatus">Đang kết nối...</span>
+        </div>
+        <div class="timer-display">
+          <span class="timer-label">Thời gian cuộc gọi:</span>
+          <span class="timer-value" id="callTimer">00:00</span>
+        </div>
+      </div>
+
+      <!-- AI ACTIVE MEMORY (Dynamic Learning Box) -->
+      <div class="memory-card">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-sm">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.03 0 1.9.693 2.166 1.638m-7.377 12.408 2.25 2.25m0 0 4.5-4.5m-4.752-1.25H3.75A2.25 2.25 0 0 0 1.5 15v2.25A2.25 2.25 0 0 0 3.75 19.5h5.025m-1.25-3H3.75a2.25 2.25 0 0 0-2.25-2.25V12a2.25 2.25 0 0 0 2.25-2.25h5.025" />
+          </svg>
+          Trí Nhớ Tạm Thời AI
+        </h3>
+        <div class="memory-list">
+          <div class="memory-item" id="memNameItem">
+            <span class="label">👤 Khách hàng:</span>
+            <span class="value" id="memName">Chưa biết</span>
+          </div>
+          <div class="memory-item" id="memLocItem">
+            <span class="label">📍 Vị trí:</span>
+            <span class="value" id="memLoc">Chưa biết</span>
+          </div>
+          <div class="memory-item">
+            <span class="label">💬 Số câu thoại:</span>
+            <span class="value" id="memTurns">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Call Actions -->
+      <div class="sidebar-actions">
+        <button class="action-btn" id="muteBtn" aria-label="Tắt tiếng" title="Tắt tiếng">
+          <svg class="icon-unmuted" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M13.5 4.06c0-1.336-1.616-2.005-2.56-1.06l-4.5 4.5H4.508c-1.141 0-2.318.664-2.66 1.905A9.76 9.76 0 001.5 12c0 .898.121 1.768.35 2.595.341 1.24 1.518 1.905 2.659 1.905h1.93l4.5 4.5c.945.945 2.561.276 2.561-1.06V4.06zM18.584 5.106a.75.75 0 011.06 0c3.808 3.807 3.808 9.98 0 13.788a.75.75 0 11-1.06-1.06 8.25 8.25 0 000-11.668.75.75 0 010-1.06z" />
+          </svg>
+          <svg class="icon-muted hidden" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.78 9.22a.75.75 0 10-1.06 1.06L18.44 12l-1.72 1.72a.75.75 0 001.06 1.06l1.72-1.72 1.72 1.72a.75.75 0 101.06-1.06L20.56 12l1.72-1.72a.75.75 0 00-1.06-1.06L19.5 10.94l-1.72-1.72z" />
+          </svg>
+          <span id="muteBtnText">Nghe máy</span>
+        </button>
+
+        <button class="action-btn danger" id="clearBtn" aria-label="Xóa cuộc gọi" title="Xóa cuộc gọi">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zm-1.72 6.97a.75.75 0 10-1.06 1.06L10.94 12l-1.72 1.72a.75.75 0 101.06 1.06L12 13.06l1.72 1.72a.75.75 0 101.06-1.06L13.06 12l1.72-1.72a.75.75 0 10-1.06-1.06L12 10.94l-1.72-1.72z" clip-rule="evenodd" />
+          </svg>
+          <span>Gác máy</span>
+        </button>
+      </div>
+
+      <!-- SYSTEM METRICS -->
+      <div class="metrics-card">
+        <div class="metric-row">
+          <span>AI Engine:</span>
+          <strong>GPT-4o-Mini</strong>
+        </div>
+        <div class="metric-row">
+          <span>Whisper STT:</span>
+          <strong>v1 (Vietnamese)</strong>
+        </div>
+        <div class="metric-row">
+          <span>OpenAI TTS:</span>
+          <strong>v1 (Nova voice)</strong>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CHAT AREA -->
+    <main class="chat-area">
+      <header class="chat-header">
+        <div class="active-call-header">
+          <div class="avatar-glow">🤖</div>
+          <div class="header-details">
+            <h1>Trợ Lý Điện Thoại AI</h1>
+            <p>Đang trực tuyến • Sẵn sàng hỗ trợ nói và gõ tiếng Việt</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Conversation window -->
+      <section class="conversation-window" id="conversationWindow" role="log" aria-label="Lịch sử cuộc gọi" aria-live="polite">
+        <div class="empty-state" id="emptyState">
+          <div class="waveform" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <p>Đang kết nối với trợ lý điện thoại...</p>
+        </div>
+      </section>
+
+      <!-- Waveform dynamic container -->
+      <div class="ambient-wave" id="ambientWave">
+        <div class="wave-bar bar-1"></div>
+        <div class="wave-bar bar-2"></div>
+        <div class="wave-bar bar-3"></div>
+        <div class="wave-bar bar-4"></div>
+        <div class="wave-bar bar-5"></div>
+        <div class="wave-bar bar-6"></div>
+        <div class="wave-bar bar-7"></div>
+        <div class="wave-bar bar-8"></div>
+        <div class="wave-bar bar-9"></div>
+        <div class="wave-bar bar-10"></div>
+      </div>
+
+      <!-- Typing indicator -->
+      <div class="typing-indicator" id="typingIndicator" aria-live="polite" aria-hidden="true">
+        <div class="typing-bubble">
+          <span></span><span></span><span></span>
+        </div>
+        <span class="typing-label">Trợ lý đang suy nghĩ...</span>
+      </div>
+
+      <!-- Floating bottom control & input pane -->
+      <div class="chat-controls">
+        <div class="input-bar" role="group" aria-label="Nhập tin nhắn">
+          <textarea
+            id="textInput"
+            class="text-input"
+            placeholder="Nhập tin nhắn tiếng Việt..."
+            rows="1"
+            aria-label="Nhập tin nhắn"
+            autocomplete="off"
+            spellcheck="false"
+          ></textarea>
+          <button id="sendBtn" class="send-btn" aria-label="Gửi tin nhắn" title="Gửi (Enter)">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3.478 2.405a.75.75 0 00-.926.94l2.432 7.905H13.5a.75.75 0 010 1.5H4.984l-2.432 7.905a.75.75 0 00.926.94 60.519 60.519 0 0018.445-8.986.75.75 0 000-1.218A60.517 60.517 0 003.478 2.405z" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="voice-center">
+          <button id="micBtn" class="mic-btn" aria-label="Giữ để nói" title="Giữ để nói">
+            <div class="mic-ring" aria-hidden="true"></div>
+            <div class="mic-ring mic-ring-2" aria-hidden="true"></div>
+            <svg class="mic-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8.25 4.5a3.75 3.75 0 117.5 0v8.25a3.75 3.75 0 11-7.5 0V4.5z" />
+              <path d="M6 10.5a.75.75 0 01.75.75v1.5a5.25 5.25 0 1010.5 0v-1.5a.75.75 0 011.5 0v1.5a6.751 6.751 0 01-6 6.709v2.291h3a.75.75 0 010 1.5h-7.5a.75.75 0 010-1.5h3v-2.291a6.751 6.751 0 01-6-6.709v-1.5A.75.75 0 016 10.5z" />
+            </svg>
+            <span class="mic-label">Giữ để nói</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Recording overlay -->
+      <div class="recording-overlay" id="recordingOverlay" aria-hidden="true">
+        <div class="recording-pulse"></div>
+        <span>🎙️ Hệ thống đang lắng nghe... Hãy nói tiếng Việt và thả nút mic để gửi</span>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast notifications -->
+  <div class="toast-container" id="toastContainer" aria-live="assertive"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+# ─────────────────────────────────────────────────────────
+# Rasa Domain — defines everything the bot knows about:
+# intents, slots, actions, responses, session config
+# ─────────────────────────────────────────────────────────
+
+version: "3.1"
+
+# ── Intents ───────────────────────────────────────────────
+intents:
+  - greet
+  - goodbye
+  - ask_question
+  - provide_info
+  - nlu_fallback         # catches low-confidence utterances
+
+# ── Entities ──────────────────────────────────────────────
+entities:
+  - user_name
+  - user_location
+
+# ── Slots (persistent within a session) ──────────────────
+slots:
+  # Stores the sliding-window conversation history as a list
+  # of {"role": "user"|"assistant", "content": "..."} dicts
+  conversation_history:
+    type: list
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+  # Extracted from conversation by the LLM action
+  user_name:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: user_name
+
+  user_location:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: user_location
+
+# ── Responses (static / fallback only) ───────────────────
+responses:
+  utter_greet:
+    - text: "Xin chào! Tôi có thể giúp gì cho bạn?"
+
+  utter_goodbye:
+    - text: "Tạm biệt! Chúc bạn một ngày tốt lành."
+
+  utter_default:
+    - text: "Xin lỗi, tôi chưa hiểu ý bạn. Bạn có thể nói lại không?"
+
+# ── Actions ───────────────────────────────────────────────
+actions:
+  - action_greet          # auto-triggered on session start
+  - action_llm_response   # main LLM conversation action
+  - action_session_start  # overridden to auto-greet
+
+# ── Session Config ────────────────────────────────────────
+session_config:
+  # 60 minutes of inactivity before session resets
+  session_expiration_time: 60
+  # Keep slots across sessions so memory persists
+  carry_over_slots_to_new_session: true

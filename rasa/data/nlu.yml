@@ -1,0 +1,72 @@
+# ─────────────────────────────────────────────────────────
+# NLU Training Data (Vietnamese)
+#
+# NOTE: Because nearly all responses are handled by the
+# LLM via ActionLLMResponse, we only need enough examples
+# to teach Rasa the top-level session intents. Everything
+# else falls through to FallbackClassifier → LLM.
+# ─────────────────────────────────────────────────────────
+
+version: "3.1"
+
+nlu:
+  # ── greet ──────────────────────────────────────────────
+  - intent: greet
+    examples: |
+      - xin chào
+      - chào bạn
+      - hello
+      - hi
+      - chào buổi sáng
+      - chào buổi chiều
+      - chào buổi tối
+      - hey
+      - bắt đầu thôi
+      - bắt đầu
+      - alo
+      - alo ơi
+
+  # ── goodbye ────────────────────────────────────────────
+  - intent: goodbye
+    examples: |
+      - tạm biệt
+      - bye
+      - goodbye
+      - gặp lại sau
+      - hẹn gặp lại
+      - thôi nhé
+      - kết thúc
+      - cảm ơn tạm biệt
+      - ok tạm biệt
+
+  # ── ask_question ───────────────────────────────────────
+  - intent: ask_question
+    examples: |
+      - tôi muốn hỏi
+      - cho tôi hỏi
+      - bạn có biết không
+      - hỏi bạn một câu
+      - câu hỏi của tôi là
+      - tôi cần biết
+      - giải thích cho tôi
+      - tên tôi là gì
+      - tôi sống ở đâu
+      - bạn nhớ tôi không
+
+  # ── provide_info ───────────────────────────────────────
+  - intent: provide_info
+    examples: |
+      - tên tôi là [Minh](user_name)
+      - tôi tên là [Lan](user_name)
+      - gọi tôi là [Hùng](user_name)
+      - tôi sống ở [Hà Nội](user_location)
+      - tôi ở [thành phố Hồ Chí Minh](user_location)
+      - tôi đang ở [Đà Nẵng](user_location)
+      - nhà tôi ở [Hải Phòng](user_location)
+      - tôi là người [Hà Nội](user_location)
+
+  # ── nlu_fallback (low confidence → LLM) ───────────────
+  - intent: nlu_fallback
+    examples: |
+      - blah blah blah
+      - xyz abc

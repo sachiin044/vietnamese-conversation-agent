@@ -1,0 +1,40 @@
+# ─────────────────────────────────────────────────────────
+# Rasa Rules — deterministic conversation rules
+#
+# Rules always fire when their condition is met,
+# regardless of conversation history. Use sparingly.
+# ─────────────────────────────────────────────────────────
+
+version: "3.1"
+
+rules:
+  # ── Session Start: auto-greet the user ─────────────────
+  - rule: Say greeting on session start
+    conversation_start: true
+    steps:
+      - intent: greet
+      - action: action_greet
+
+  # ── Fallback to LLM for anything unrecognized ──────────
+  - rule: Fallback to LLM response
+    steps:
+      - intent: nlu_fallback
+      - action: action_llm_response
+
+  # ── Any ask_question goes to LLM ──────────────────────
+  - rule: Route questions to LLM
+    steps:
+      - intent: ask_question
+      - action: action_llm_response
+
+  # ── provide_info goes to LLM (it'll acknowledge + store)
+  - rule: Route info provision to LLM
+    steps:
+      - intent: provide_info
+      - action: action_llm_response
+
+  # ── Goodbye rule ───────────────────────────────────────
+  - rule: Say goodbye
+    steps:
+      - intent: goodbye
+      - action: utter_goodbye

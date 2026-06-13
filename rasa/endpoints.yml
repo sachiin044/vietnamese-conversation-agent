@@ -1,0 +1,9 @@
+# ─────────────────────────────────────────────────────────
+# Rasa Endpoints Configuration
+#
+# Tells Rasa where to find the custom action server.
+# The action server runs separately via `rasa run actions`.
+# ─────────────────────────────────────────────────────────
+
+action_endpoint:
+  url: "http://localhost:5055/webhook"
